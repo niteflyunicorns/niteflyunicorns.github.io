@@ -4,9 +4,10 @@ class Header extends HTMLElement {
       <!-- Navbar Start -->
       <div class="container-fluid p-0 nav-bar">
         <nav class="navbar fixed-top navbar-expand-lg navbar-dark py-3" id="navbar">
-	  <a href="index.html" class="logo">
-            <img src="./assets/imgs/logo.png">
-          </a>
+          <navbar-title-text> SAVANNAH CHAPPUS </navbar-title-text>
+	  <!-- <a href="index.html" class="logo"> -->
+            <!-- <img src="./assets/imgs/logo.png"> -->
+          <!-- </a> -->
           <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
             <span class="navbar-toggler-icon"></span>
           </button>
@@ -17,7 +18,7 @@ class Header extends HTMLElement {
               <a href="index.html" class="nav-item nav-link fade-link">Home</a>
               <a href="portfolio.html" class="nav-item nav-link fade-link">Portfolio</a>
               <a href="reel.html" class="nav-item nav-link fade-link">Reel</a>
-	      <a href="resume.html" class="nav-item nav-link fade-link">Resume</a>
+	      <!-- <a href="resume.html" class="nav-item nav-link fade-link">Resume</a> -->
 	      <a href="research.html" class="nav-item nav-link fade-link">Research</a>
               <a href="about.html" class="nav-item nav-link fade-link">About</a>
               <a href="contact.html" class="nav-item nav-link fade-link">Contact</a>

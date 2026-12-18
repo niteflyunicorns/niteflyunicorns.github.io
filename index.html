@@ -12,10 +12,17 @@
     <nav-header></nav-header>
     
   </head>
-  <body class="home-background" data-spy="scroll" data-target=".navbar" data-offset="40" id="about">
+  <body data-target=".navbar" data-offset="40" id="about">
 
-    <div class="container-button">
-      <a href="projectPage.html?id=draugr" class="btn btn-transparent btn-rounded" style="margin-bottom: 8vh;">VIEW PROJECT</a>
+    <div style="height: 100%;">
+      <video autoplay muted loop poster="assets/imgs/homeBkgd.webp" class="background-video" id="videobkgd">
+	<source src="assets/imgs/home-loop.mp4" type="video/mp4">
+      </video>
+      
+      <div class="container-button">
+	<a href="projectPage.html?id=draugr" class="btn btn-transparent btn-rounded" style="margin-bottom: 8vh;">VIEW PROJECT</a>
+      </div>
+
     </div>
 
 
@@ -33,7 +40,27 @@
     <!-- JohnDoe js -->
     <script src="assets/js/johndoe.js"></script>
 
-    <nav-footer></nav-footer>
+    <!-- Footer Start -->
+    <nav-footer-home>
+      <footer class="footer-home">
+	<div class="social-icons">
+	  <a href="https://www.instagram.com/niteflyunicorns.animation" class="social-icon">
+	    <img src="assets/icons/instagram.svg" alt="instagram" >
+	  </a>
+	  <a href="https://github.com/niteflyunicorns" class="social-icon">
+	    <img src="assets/icons/github.svg" alt="github" >
+	  </a>
+	  <a href="https://www.youtube.com/@niteflyunicorns" class="social-icon">
+	    <img src="assets/icons/youtube.svg" alt="youtube" >
+	  </a>
+	  <a href="https://www.linkedin.com/in/savannah-chappus-b716191b7/" class="social-icon">
+	    <img src="assets/icons/linkedin.svg" alt="linkedin" >
+	  </a>
+	</div>
+	
+      </footer>
+    </nav-footer-home>
+    <!-- Footer End -->`
 
   </body>
 
