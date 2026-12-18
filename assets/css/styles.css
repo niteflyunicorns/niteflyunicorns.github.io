@@ -2483,9 +2483,9 @@ pre code {
     font-weight: 400;
     line-height: 1.5;
     color: var(--black);
-    background-color: var(--white);
+    background-color: var(--pink-light);
     background-clip: padding-box;
-    border: 1px solid var(--black);
+    border: 1px solid var(--primary);
     border-radius: 0.25rem;
     -webkit-transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
@@ -12951,8 +12951,8 @@ pre .code {
 .contact .contact-form-card,
 .contact .contact-info-card {
     padding: 35px;
-    background: var(--maroon);
-    border: 1px solid var(--pink-bright);
+    background: var(--black-bean);
+    border: 1px solid var(--primary);
     min-height: 500px;
 }
 
@@ -12961,15 +12961,15 @@ pre .code {
 }
 
 .contact .contact-title {
-    color: var(--pink-bright);
+    color: var(--primary);
     margin-bottom: 30px;
 }
 
 .contact .contact-title::after {
     content: '';
-    width: 20px;
+    width: 250px;
     height: 2px;
-    background: var(--pink-bright);
+    background: var(--primary);
     display: block;
     margin-top: 10px;
 }
