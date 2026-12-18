@@ -58,6 +58,7 @@
     --white: #ffffff;
     --gray-light: #adadac;
     --gray-dark: #2f2e2e;
+    --charcoal: #111111;
     --black: #000000;
     --primary: #f85C70;
     --secondary: #6c757d;
@@ -66,6 +67,10 @@
     --info: #47d8e0;
     --warning: #ff8882;
     --danger: #f85c70;
+    --skills1: #153D30;
+    --skills2: #553A4B;
+    --skills3: #324A5F;
+    --skills4: #472147;
     --height: 15vh;
     --breakpoint-xs: 0;
     --breakpoint-sm: 576px;
@@ -73,9 +78,9 @@
     --breakpoint-lg: 992px;
     --breakpoint-xl: 1200px;
     --font-family: "Oswald";
+    --font-family-secondary: "BowlbyOne";
     --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --navbar-height: 15vh;
-    /* --navbar-height: 150px; */
+    --navbar-height: clamp(75px, 15vh, 15vh);
 }
 
 <!-- font stuff -->
@@ -113,6 +118,13 @@
     font-family: "Oswald";
     src: url('../fonts/Oswald-Bold.ttf') format('truetype');
     font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "BowlbyOne";
+    src: url('../fonts/BowlbyOne-Regular.ttf') format('truetype');
+    font-weight: 900;
     font-style: normal;
 }
 
@@ -172,7 +184,7 @@ hr {
     overflow: visible;
 }
 
-h1, h2, h3, h4, h5, h6, huge-header {
+h1, h2, h3, h4, h5, h6, huge-header, really-huge-header, skills-text {
     margin-top: 0;
     margin-bottom: 0.5rem;
 }
@@ -471,6 +483,42 @@ h1, h2, h3, h4, h5, h6, huge-header,
     line-height: 1.2;
 }
 
+skills-text, .skills-text {
+    font-size: clamp(12px, 1.5vw, 2rem);
+    /* font-size: random(1.5vw, 3vw); */
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-family: "BowlbyOne";
+    line-height: 1.2;
+}
+
+/* @media (max-width: 1199.98px) { */
+/*     skills-text, .skills-text { */
+/* 	font-size: 1.2rem; */
+/* 	font-weight: 600; */
+/* 	margin-bottom: 0.5rem; */
+/* 	font-family: "BowlbyOne"; */
+/* 	line-height: 1.2; */
+/*     } */
+/* } */
+
+/* @media (max-width: 1199.98px) { */
+/*     skills-text, .skills-text { */
+/* 	font-size: 1.5vw; */
+/* 	font-weight: 600; */
+/* 	margin-bottom: 0.5rem; */
+/* 	font-family: "BowlbyOne"; */
+/*     } */
+/* } */
+
+really-huge-header, .really-huge-header {
+    margin-bottom: 0.5rem;
+    margin-top: 1rem;
+    font-family: "BowlbyOne";
+    line-height: 1.2;
+    text-align: center;
+}
+
 /* MINE */
 .kerned-header-container {
     /* max-width: 800px; */
@@ -486,7 +534,7 @@ h1, h2, h3, h4, h5, h6, huge-header,
     font-weight: 999;
     margin-left: 5vw;
     justify-items: center;
-    animation: fade-in 6s ease-in-out forwards;
+    animation: fade-in 3s ease-in-out forwards;
 }
 
 @keyframes fade-in {
@@ -507,7 +555,7 @@ h1, h2, h3, h4, h5, h6, huge-header,
     font-weight: 999;
     /* margin-left: 5vw; */
     justify-items: center;
-    animation: fade-in 6s ease-in-out forwards;
+    animation: fade-in 3s ease-in-out forwards;
 }
 
 @keyframes fade-in {
@@ -556,6 +604,12 @@ h6, .h6 {
 huge-header, .huge-header {
     font-weight: 700;
     font-size: clamp(48px, 10vw, 120px);
+}
+
+really-huge-header, .really-huge-header {
+    font-weight: 700;
+    font-size: clamp(5vw, 100px, 8vw);
+    align-items: center;
 }
 
 .lead {
@@ -644,7 +698,7 @@ mark,
     content: "\2014\00A0";
 }
 
-.img-fluid {
+.fluid {
     max-width: 100%;
     height: auto;
 }
@@ -756,12 +810,15 @@ pre code {
 }
 
 .container-button {
+    position: fixed;
+    top: 78vh;
+    /* right: 15vw; */
     width: 100%;
-    align-items: end;
+    align-items: center;
     display: flex;
     justify-content: center;
-    height: 100vh;
 }
+
 .container-resume {
     width: 100%;
     padding-right: 2vw;
@@ -772,6 +829,26 @@ pre code {
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+.background-video {
+    /* min-height: 100vh; */
+    /* flex: 1 1 auto; */
+    /* width: auto; */
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+
+    /* height: 100%; */
+    /* background-position: center; */
+    /* background-repeat: no-repeat; */
+    /* background-size: cover; */
+
+    
 }
 
 /* ------------- about me hobbies grid card ----------- */
@@ -3013,6 +3090,12 @@ fieldset:disabled a.btn {
     border-color: #FFCDD6;
 }
 
+.btn-dark {
+    color: var(--black-bean);
+    background-color: var(--primary);
+    border-color: var(--black-bean);
+}
+
 .btn-responsive {
     font-size: clamp(14px, 3vw, 28px);
 }
@@ -4991,6 +5074,15 @@ nav .logo img {
     content: "";
     background: no-repeat center center;
     background-size: 100% 100%;
+}
+
+navbar-title-text {
+    font-family: 'BowlbyOne';
+    font-size: clamp(25px, 3vw, 60px);
+    color: var(--primary);
+    margin-right: auto;
+    margin-left: 1%;
+    line-height: 1.2;
 }
 
 @media (max-width: 575.98px) {
@@ -11568,7 +11660,9 @@ p, .p {
     padding-right: 0;
     margin: 10px -5px;
     overflow: hidden;
-    border-radius: 2px;
+    background: var(--primary);
+    padding: 3px;
+    border-radius: 5px;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
 }
@@ -11577,34 +11671,40 @@ p, .p {
     position: absolute;
     top: 50%;
     left: 50%;
-    -webkit-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
     width: 100%;
     height: 100%;
-    background: var(--primary);
+    
     display: -webkit-box;
     display: -webkit-flex;
     display: -ms-flexbox;
     display: flex;
-    -webkit-box-align: center;
-    -webkit-align-items: center;
-    -ms-flex-align: center;
     align-items: center;
-    -webkit-box-pack: center;
-    -webkit-justify-content: center;
-    -ms-flex-pack: center;
     justify-content: center;
     text-align: center;
     padding: 0 20px;
-    color: #fff;
+
+    /* font-family: "BowlbyOne"; */
+    background: var(--black-bean);
+    color: var(--primary);
+    border: 3px solid var(--primary);
     opacity: 0;
     visibility: hidden;
     transition: 0.5s;
+    
     -webkit-transition: 0.5s;
+    -webkit-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
 }
 
 .portfolio .portfolio-container .portfolio-item .content-holder .title {
+    font-family: "BowlbyOne";
     font-size: 22px;
     font-weight: 600;
 }
@@ -11877,6 +11977,19 @@ pre .code {
     width: 100%;
 }
 
+.footer-home {
+    /* background-color: var(--black); */
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    height: 7vh;
+    position: fixed;
+    bottom: 0px;
+}
+
 .header {
     position: relative;
     height: 80vh;
@@ -12021,12 +12134,17 @@ pre .code {
 }
 
 .about-section .about-card {
-    padding: 60px;
+    padding: 50px 15%;
     border-right: 1px solid #dee2e6;
 }
 
 .about-section .about-card:last-child {
     border-right: none;
+}
+
+.about-text1 {
+    margin-left: 5%;
+
 }
 
 /* MINE */
@@ -12050,9 +12168,10 @@ pre .code {
 }
 
 .about-section-title {
-    font-size: calc(40px + (64 - 40) * ((100vw - 300px) / (1600 - 300)));
+    /* font-size: calc(40px + (64 - 40) * ((100vw - 300px) / (1600 - 300)));*/
+    font-size: 150px;
     font-weight: bold;
-    line-height: .7;
+    line-height: 1.2;
     text-align: center;
     margin-top: 100px;
     margin-bottom: 25px;
@@ -12067,6 +12186,10 @@ pre .code {
 
 .about-card a:hover {
     size: 110%;
+}
+
+.about-gallery {
+    loading: eager;
 }
 
 .video-wrapper {
@@ -12131,6 +12254,110 @@ pre .code {
     padding: 15px;
 }
 
+.masonry-grid-skills {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    grid-auto-flow: dense;
+    /* flex-wrap: wrap; */
+    gap: 10px;
+    width: 100%;
+    position: relative;
+    padding: 20px;
+    align-items: flex-start;
+}
+
+.masonry-grid-item-skills {
+    width: fit-content;
+    /* width: auto; */
+    break-inside: avoid;
+    margin-bottom: 2%;
+    box-sizing: border-box;
+    border-radius: 0.5em;
+}
+
+.masonry-text-item-skills {
+    height: auto;
+    background: var(--maroon);
+    padding: 15px;
+    text-align: center;
+}
+
+.skills-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    /* margin: 0 10%; */
+    width: 100%;
+}
+
+.skills-section .filters {
+    border-bottom: 2px solid var(--white);
+    border-radius: 0;
+    padding-bottom: 4px;
+    margin: 0 auto 20px;
+    max-width: 80%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.skills-section .filters a {
+    display: block;
+    color: var(--pink-light);
+    font-size: 13px;
+    font-weight: 500;
+    opacity: .7;
+    padding: 4px 10px;
+    -webkit-transition: 0.3s;
+}
+
+.skills-section .filters a:first-child {
+    margin-left: 0;
+}
+
+.skills-section .filters a:last-child {
+    margin-right: 0;
+}
+
+.skills-section .filters a:hover {
+    opacity: .5;
+}
+
+.skills-section .filters a.active {
+    opacity: 1;
+    background: var(--primary);
+    color: var(--white);
+}
+
+.skill {
+    align-items: center;
+    /* height: max-content; */
+    text-align: center;
+    padding: clamp(5px, 2vw, 15px);
+    border-radius: 8px;
+}
+
+.s-creative {
+    background-color: var(--primary);
+    color: var(--black);
+}
+
+.s-technical {
+    background-color: var(--maroon);
+    /* color: ; */
+}
+
+.s-personal {
+    background-color: var(--rose-taupe);
+    /* color: ; */
+}
+
+.s-conceptual {
+    background-color: var(--pink);
+    color: var(--black-bean);
+}
+
 .masonry-grid-item img {
     width: 100%;
     height: auto;
@@ -12141,6 +12368,14 @@ pre .code {
 
 .gutter-sizer {
     width: 2%;
+}
+
+.skills-section {
+    width: 100%;
+    box-sizing: border-box;    
+    padding: 50px 7.5%;
+    border-top: 1px solid var(--white);
+    border-bottom: 1px solid var(--white);
 }
 
 .gallery-image {
@@ -12270,7 +12505,7 @@ pre .code {
     padding-right: 2%;
 }
 
-.portfolio-project-title {
+.portfolio-title {
     text-transform: uppercase;
 }
 
@@ -12546,7 +12781,8 @@ pre .code {
     width: 96%;
     margin: 2vh 2vw 2vh 2vw;
     padding: 2rem;
-    background: var(--maroon);
+    background: var(--black-bean);
+    border: 3px solid var(--primary);
     border-radius: 1rem;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
